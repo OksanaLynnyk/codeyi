@@ -1,0 +1,136 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.help {
+  background-repeat: no-repeat;
+  background-position: center bottom;
+
+  @include media(to-desktop) {
+    background-image: url('/img/lines/line-mb@2x.png');
+    background-size: 524px 85px;
+    padding-bottom: 69px;
+  }
+
+  @include media(desktop) {
+    background-size: contain;
+    background-image: url('/img/lines/line@2x.png');
+    padding-bottom: 183px;
+  }
+}
+
+.help-container {
+  @include media(desktop) {
+    padding-right: 54px;
+    padding-left: 68px;
+  }
+}
+
+.help-wrapper {
+  display: grid;
+  column-gap: 20px;
+
+  @include media(to-desktop) {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 16px;
+  }
+
+  @include media(desktop) {
+    grid-template-columns: auto auto 1fr;
+    grid-template-rows: auto auto;
+    row-gap: 48px;
+  }
+}
+
+.help-list {
+  list-style-type: disc;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+
+  @include media(to-desktop) {
+    grid-column: 1 / -1;
+    gap: 16px;
+  }
+
+  @include media(desktop) {
+    gap: 32px;
+    margin-left: 20px;
+
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+.help-img-people {
+  @include media(to-desktop) {
+    width: 158px;
+    height: 128px;
+    grid-column: 1;
+  }
+
+  @include media(desktop) {
+    width: 427px;
+    height: 370px;
+    margin-top: 66px;
+
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+}
+
+.help-img-hands {
+  @include media(to-desktop) {
+    width: 157px;
+    height: 128px;
+    grid-column: 2;
+  }
+
+  @include media(desktop) {
+    width: 426px;
+    height: 312px;
+
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.help-text-wrapper {
+  backdrop-filter: blur(2px);
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(90deg, #b9abf2 45%, #4b4271 83%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 15px;
+  }
+
+  .text-regular {
+    text-align: center;
+  }
+
+  @include media(to-desktop) {
+    padding: 10px;
+    width: 335px;
+    height: 62px;
+    grid-column: 1 / -1;
+  }
+
+  @include media(desktop) {
+    padding: 20px 30px;
+    width: 873px;
+    height: 76px;
+
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+}

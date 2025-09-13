@@ -1,0 +1,211 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.header {
+  position: fixed;
+  width: 100%;
+  z-index: 999;
+
+  @include media(to-desktop) {
+    background-color: #062052;
+    height: 54px;
+  }
+
+  @include media(desktop) {
+    height: 98px;
+  }
+}
+
+.header-container {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  left: 50%;
+  transform: translateX(-50%);
+  justify-content: space-between;
+
+  @include media(to-desktop) {
+    padding-left: 19px;
+    padding-right: 19px;
+    max-width: 373px;
+    height: 54px;
+  }
+
+  @include media(desktop) {
+    max-width: 1442px;
+    padding-left: 61px;
+    padding-right: 61px;
+    height: 98px;
+  }
+}
+
+.nav {
+  @include media(to-desktop) {
+    display: none;
+    visibility: hidden;
+  }
+}
+
+.logo-img {
+  @include media(to-desktop) {
+    width: 40px;
+    height: 40px;
+  }
+
+  @include media(desktop) {
+    width: 92px;
+    height: 88px;
+  }
+}
+
+.nav-list {
+  display: flex;
+
+  @include media(to-desktop) {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @include media(desktop) {
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background-color: rgba(134, 134, 134, 0.25);
+    border-radius: 30px;
+  }
+}
+
+.header-dropdown {
+  max-width: 373px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms linear, transform 250ms linear;
+  position: fixed;
+  top: 0px;
+  padding: 50px 20px 46px;
+  width: 100%;
+  visibility: hidden;
+  background-color: rgba(6, 32, 82, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  @media (max-width: 1441.98px) and (max-height: 310px) {
+    height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @include media(desktop) {
+    display: none;
+  }
+}
+
+.menu-open,
+.menu-close {
+  background-color: transparent;
+  border: none;
+  margin-left: auto;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include media(desktop) {
+    display: none;
+  }
+
+  svg {
+    transition: transform 0.3s ease;
+    width: 32px;
+    height: 32px;
+  }
+
+  &:hover,
+  &:focus {
+    svg {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.nav-link {
+  transition: all 300ms ease;
+  color: #bababa;
+  font-weight: 400;
+
+  @include media(to-desktop) {
+    font-size: 14px;
+    line-height: 150%;
+    padding: 10px;
+
+    &.active-true,
+    &:hover,
+    &:focus {
+      color: #23b0fd;
+    }
+  }
+
+  @include media(desktop) {
+    font-size: 16px;
+    color: #e8e8e8;
+    background-color: rgba(105, 173, 224, 0.2);
+    border-radius: 30px;
+    padding: 10px 16px;
+
+    &.active-true {
+      background-color: #024f79;
+      border: 1px solid #23b0fd;
+    }
+
+    &:hover,
+    &:focus {
+      border: 1px solid #fff;
+      background-color: transparent;
+    }
+  }
+}
+
+.header-dropdown.open {
+  opacity: 1;
+  position: fixed;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  z-index: 1000;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 0 0 20px 20px;
+}
+
+.header-dropdown:not(.open) {
+  transition: all 300ms ease;
+}
+
+.header-book {
+  @include media(to-desktop) {
+    display: none;
+  }
+
+  @include media(desktop) {
+    transition: all 300ms ease;
+    background-color: #5c9fb7;
+    border: 1px solid #86dfff;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 112px;
+    height: 39px;
+    font-weight: 400;
+    font-size: 16px;
+
+    &:hover,
+    &:focus {
+      border: 1px solid #a9f;
+      background-color: #846bff;
+    }
+  }
+}

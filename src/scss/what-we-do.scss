@@ -1,0 +1,30 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.what-we-do {
+  background-image: url('/img/what-we-do/what-we-do-bg.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  padding-top: 60px;
+  padding-bottom: 60px;
+
+  .section-subtitle {
+    @include media(desktop) {
+      margin-bottom: 40px;
+    }
+  }
+}
+
+.what-we-do-wrapper {
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.4);
+  @include media(to-desktop) {
+    padding: 40px 20px;
+  }
+
+  @include media(desktop) {
+    padding: 100px 118px 170px 106px;
+    border-radius: 30px;
+  }
+}

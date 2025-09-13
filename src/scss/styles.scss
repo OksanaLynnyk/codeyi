@@ -1,0 +1,28 @@
+@use './common/global.scss';
+@use './header.scss';
+@use './hero.scss';
+@use './what-we-do.scss';
+@use './services.scss';
+@use './help.scss';
+@use './why-now.scss';
+@use './process.scss';
+@use './cases.scss';
+@use './testimonials.scss';
+@use './resources.scss';
+@use './contact.scss';
+@use './transform.scss';
+@use './footer.scss';
+@use './cookie-popup.scss';
+@use './pages.scss';
+
+:root {
+  font-family: 'Roboto', sans-serif;
+  background-color: #02102b;
+  color: #e8e8e8;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}

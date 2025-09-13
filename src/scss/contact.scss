@@ -1,0 +1,86 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.contact {
+  background-repeat: no-repeat;
+  background-position: center bottom;
+
+  @include media(to-desktop) {
+    background-image: url('/img/lines/line-mb@2x.png');
+    background-size: 524px 85px;
+    padding-bottom: 45px;
+    padding-top: 0;
+  }
+
+  @include media(desktop) {
+    background-size: contain;
+    background-image: url('/img/lines/line@2x.png');
+    padding-bottom: 120px;
+  }
+
+  a {
+    transition: all 300ms ease;
+
+    &:hover,
+    &:focus {
+      color: #8071bf;
+    }
+  }
+}
+
+.contact-wrapper {
+  @include media(to-desktop) {
+    margin-top: 16px;
+  }
+
+  @include media(desktop) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+
+  @include media(to-desktop) {
+    gap: 16px;
+  }
+
+  @include media(desktop) {
+    gap: 24px;
+  }
+}
+
+.contact-name {
+  font-weight: 700;
+  line-height: 150%;
+  color: #5c9fb7;
+
+  @include media(to-desktop) {
+    font-size: 14px;
+  }
+
+  @include media(desktop) {
+    font-size: 24px;
+  }
+}
+
+.contact-socials {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.contact-img {
+  @include media(to-desktop) {
+    width: 335px;
+    height: 181px;
+  }
+
+  @include media(desktop) {
+    width: 762px;
+    height: 409px;
+  }
+}

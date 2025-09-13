@@ -1,0 +1,160 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.pages-section {
+  @include media(to-desktop) {
+    padding-top: 20px;
+    padding-bottom: 32px;
+  }
+
+  @include media(desktop) {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+
+  h1,
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #8071bf;
+    font-weight: 500;
+
+    @include media(to-desktop) {
+      font-size: 30px;
+    }
+
+    @include media(desktop) {
+      font-size: 48px;
+    }
+  }
+
+  h1 {
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    @include media(to-desktop) {
+      margin-top: 32px;
+      margin-bottom: 24px;
+    }
+
+    @include media(desktop) {
+      margin-top: 60px;
+      margin-bottom: 24px;
+    }
+  }
+
+  pre,
+  a,
+  li,
+  p {
+    font-weight: 400;
+    line-height: 150%;
+
+    @include media(to-desktop) {
+      font-size: 14px;
+    }
+
+    @include media(desktop) {
+      font-size: 24px;
+    }
+  }
+
+  pre {
+    font-family: inherit;
+    white-space: pre-line;
+    margin: 0;
+  }
+
+  a {
+    display: inline;
+    word-wrap: break-word;
+  }
+
+  ul {
+    list-style-type: disc;
+
+    @include media(to-desktop) {
+      padding-left: 26px;
+    }
+
+    @include media(desktop) {
+      padding-left: 36px;
+    }
+  }
+
+  .underline {
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+  }
+
+  .back-btn {
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    text-align: center;
+
+    @include media(to-desktop) {
+      padding: 10px 7px;
+      font-size: 14px;
+      margin-bottom: 32px;
+      gap: 4px;
+    }
+
+    @include media(desktop) {
+      gap: 15px;
+      padding: 10px;
+      font-size: 24px;
+      margin-bottom: 60px;
+    }
+  }
+
+  .back {
+    @include media(to-desktop) {
+      width: 24px;
+      height: 24px;
+    }
+
+    @include media(desktop) {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .subtitle {
+    font-family: 'Orbitron', sans-serif;
+    color: #5c9fb7;
+    margin-top: 24px;
+
+    font-weight: 500;
+
+    @include media(to-desktop) {
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+
+    @include media(desktop) {
+      font-size: 40px;
+      margin-bottom: 32px;
+    }
+  }
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.pages-container {
+  margin: 0 auto;
+
+  @include media(to-desktop) {
+    width: 373px;
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+
+  @include media(desktop) {
+    width: 1442px;
+    padding-right: 61px;
+    padding-left: 61px;
+  }
+}

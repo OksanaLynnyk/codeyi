@@ -1,0 +1,58 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.why-now {
+  background-repeat: no-repeat;
+  background-position: center bottom;
+
+  @include media(to-desktop) {
+    background-image: url('/img/lines/line-mb@2x.png');
+    background-size: 524px 85px;
+    padding-bottom: 71px;
+  }
+
+  @include media(desktop) {
+    background-size: contain;
+    background-image: url('/img/lines/line@2x.png');
+    padding-bottom: 206px;
+  }
+}
+
+.why-now-wrapper {
+  display: flex;
+
+  @include media(to-desktop) {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @include media(desktop) {
+    gap: 20px;
+    align-items: center;
+  }
+}
+
+.why-now-text-wrapper {
+  display: flex;
+  flex-direction: column;
+
+  @include media(to-desktop) {
+    gap: 14px;
+  }
+
+  @include media(desktop) {
+    gap: 24px;
+  }
+}
+
+.why-now-img {
+  @include media(to-desktop) {
+    width: 335px;
+    height: 113px;
+  }
+
+  @include media(desktop) {
+    width: 427px;
+    height: 168px;
+  }
+}
